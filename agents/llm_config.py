@@ -249,6 +249,23 @@ LLM_PROVIDERS = {
             "max_retries": 0,
         },
     ),
+    # LiteLLM proxy server: OpenAI-compatible gateway in front of any provider.
+    # Model names are defined by the proxy, so AGENT_MODEL / PARSING_MODEL (or the
+    # [llm] section of config.toml) should normally override the placeholder defaults.
+    "litellm": LLMConfig(
+        chat_class=ChatOpenAI,
+        api_key_env="LITELLM_API_KEY",
+        agent_model="gpt-4o",
+        parsing_model="gpt-4o-mini",
+        llm_type=LLMType.GPT4,
+        alt_env_vars=["LITELLM_BASE_URL"],
+        extra_args={
+            "base_url": lambda: os.getenv("LITELLM_BASE_URL"),
+            "max_tokens": None,
+            "timeout": None,
+            "max_retries": 0,
+        },
+    ),
 }
 
 
